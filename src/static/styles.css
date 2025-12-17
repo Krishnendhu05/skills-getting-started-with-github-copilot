@@ -128,6 +128,21 @@ section h3 {
   line-height: 1;
 }
 
+.activity-card .participant-delete {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: #c62828;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.activity-card .participant-delete:hover {
+  background: rgba(198,40,40,0.08);
+}
+
 /* empty participants hint */
 .activity-card .participants .empty {
   font-size: 13px;
