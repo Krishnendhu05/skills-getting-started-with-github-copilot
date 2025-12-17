@@ -20,11 +20,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const spotsLeft = details.max_participants - details.participants.length;
 
+        // build participants section (pretty list with avatar initials)
+        const participants = details.participants || [];
+        let participantsHTML = "";
+        if (participants.length > 0) {
+          participantsHTML =
+            `<div class="participants"><h5>Participants</h5><ul class="participants-list">` +
+            participants
+              .map((p) => {
+                const name = typeof p === "string" ? p : p.name || p.email || String(p);
+                const initials = name
+                  .split(/\s+/)
+                  .filter(Boolean)
+                  .slice(0, 2)
+                  .map((s) => s[0].toUpperCase())
+                  .join("");
+                return `<li class="participant-item"><span class="participant-avatar">${initials}</span><span class="participant-name">${name}</span></li>`;
+              })
+              .join("") +
+            `</ul></div>`;
+        } else {
+          participantsHTML = `<div class="participants"><div class="empty">No participants yet</div></div>`;
+        }
+
         activityCard.innerHTML = `
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${participantsHTML}
         `;
 
         activitiesList.appendChild(activityCard);
